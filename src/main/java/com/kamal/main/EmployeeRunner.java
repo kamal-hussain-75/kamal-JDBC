@@ -30,10 +30,10 @@ public class EmployeeRunner {
 //		edao.deleteEmplById(5);
 		
 
-		edao.saveEmpl(person);
+//		edao.saveEmpl(person);
 		
-		edao.printAllEmpls();
-		
+//		edao.printAllEmpls();
+		edao.getEmplByName("kamal");
 		
 		
 		

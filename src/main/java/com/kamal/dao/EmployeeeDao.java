@@ -20,5 +20,6 @@ public interface EmployeeeDao {
 	
 	public List<Employeee> getAllEmpls();
 	public void printAllEmpls() throws SQLException;
+	public void getEmplByName(String name) throws SQLException;
 
 }

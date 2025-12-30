@@ -13,9 +13,10 @@ import com.kamal.entity.Employeee;
 
 public class EmployeeeDaoImpl implements EmployeeeDao {
 	
-	private static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALARY) VALUES(?,?,?,?)";
-	private static final String UPDATE_QUERY= "UPDATE EMPLOYEE SET NAME='%s', GENDER='%s', SALARY=%d WHERE ID=%d";
-   private static final String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID=%d";
+    private static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALARY) VALUES(?,?,?,?)";
+    private static final String UPDATE_QUERY= "UPDATE EMPLOYEE SET NAME='%s', GENDER='%s', SALARY=%d WHERE ID=%d";
+    private static final String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID=%d";
+    private static final String SELECT_QUERY="SELECT * EMPLOYEE WHERE NAME=?";
 
 	
       static Connection connection=null;
@@ -103,6 +104,19 @@ public class EmployeeeDaoImpl implements EmployeeeDao {
 					+ resultSet.getString(3) + "\t SALARY = " + resultSet.getInt(4));
 		}
 		
+		
+	}
+
+	@Override
+	public void getEmplByName(String name) throws SQLException {
+		PreparedStatement ps = connection.prepareStatement(" SELECT * FROM EMPLOYEE WHERE NAME=?");
+		ps.setString(1, name);
+		
+		ResultSet rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			System.out.println(rs.getInt("id") +" "+rs.getString("name")+" "+rs.getString("gender")+ " "+rs.getInt("salary"));
+		}
 		
 	}
 	
