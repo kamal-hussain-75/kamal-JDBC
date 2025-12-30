@@ -19,6 +19,6 @@ public interface EmployeeeDao {
 	public Employeee deleteEmplByName(String e);
 	
 	public List<Employeee> getAllEmpls();
-	public void printAllEmpls();
+	public void printAllEmpls() throws SQLException;
 
 }

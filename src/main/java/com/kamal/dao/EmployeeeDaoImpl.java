@@ -2,15 +2,18 @@ package com.kamal.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 
 import com.kamal.entity.Employeee;
 
+
 public class EmployeeeDaoImpl implements EmployeeeDao {
 	
-	private static final String INSERT_QUERY= "INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALARY) VALUES(%d,'%s','%s',%d)";
+	private static final String INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALARY) VALUES(?,?,?,?)";
 	private static final String UPDATE_QUERY= "UPDATE EMPLOYEE SET NAME='%s', GENDER='%s', SALARY=%d WHERE ID=%d";
    private static final String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID=%d";
 
@@ -29,13 +32,24 @@ public class EmployeeeDaoImpl implements EmployeeeDao {
 		
 	}
 
+
 	@Override
-	public void saveEmpl(Employeee e) throws SQLException  {
-		
-		 Statement statement = connection.createStatement();
-			statement.executeUpdate(String.format(INSERT_QUERY, e.getId(),e.getName(),e.getGender(),e.getSalary()));
-            System.out.println("insert into employee(id,name,gender,salary) values (" + e.getId()+ ",'"+e.getName()+"','"+e.getGender()+"',"+e.getSalary()+")");
-            
+	public void saveEmpl(Employeee e) {
+
+		try (PreparedStatement ps = connection.prepareStatement("INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALARY) VALUES(?,?,?,?)")) {
+
+			ps.setInt(1, e.getId());
+			ps.setString(2, e.getName());
+			ps.setString(3, e.getGender());
+			ps.setInt(4, e.getSalary());
+			
+			ps.executeUpdate();
+			
+			
+		} catch (SQLException e1) {
+			e1.printStackTrace();
+		}
+
 	}
 
 	@Override
@@ -78,8 +92,17 @@ public class EmployeeeDaoImpl implements EmployeeeDao {
 	}
 
 	@Override
-	public void printAllEmpls() {
+	public void printAllEmpls() throws SQLException {
 		// TODO Auto-generated method stub
+		Statement statement = connection.createStatement();
+//		statement.executeQuery(SELECT_QUERY);
+		ResultSet resultSet = statement.executeQuery("SELECT * FROM EMPLOYEE");
+
+		while (resultSet.next()) {
+			System.out.println("ID = " + resultSet.getInt(1) + "\t NAME = " + resultSet.getString(2) + "\t GENDER = "
+					+ resultSet.getString(3) + "\t SALARY = " + resultSet.getInt(4));
+		}
+		
 		
 	}
 	
